@@ -1,16 +1,16 @@
 :root {
-  --bg: #05060f;
-  --surface: #0b1024;
-  --surface-2: #111634;
-  --ink: #eef2ff;
-  --ink-soft: #c5cdeb;
-  --muted: #9aa4c7;
-  --line: rgba(160, 175, 255, 0.14);
-  --cyan: #7de9ff;
-  --violet: #9b8cff;
-  --mint: #6fe3b6;
-  --gold: #ffd27d;
-  --pink: #ff8aac;
+  --bg: #16181c;
+  --surface: #1e2127;
+  --surface-2: #262a31;
+  --ink: #edeff3;
+  --ink-soft: #c9ccd1;
+  --muted: #8e96a3;
+  --line: rgba(237, 239, 243, 0.14);
+  --cyan: #ff7a45;
+  --violet: #ffb27a;
+  --mint: #8fd6ab;
+  --gold: #ffc46b;
+  --pink: #ffab8a;
   --radius-xl: 28px;
   --radius-lg: 22px;
   --radius-md: 16px;
@@ -37,9 +37,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 88% -6%, rgba(125, 233, 255, 0.16), transparent 34rem),
-    radial-gradient(circle at 4% 104%, rgba(155, 140, 255, 0.16), transparent 32rem),
-    radial-gradient(circle at 50% 50%, rgba(5, 6, 15, 0) 40%, #05060f 100%),
+    radial-gradient(circle at 88% -6%, rgba(255, 122, 69, 0.16), transparent 34rem),
+    radial-gradient(circle at 4% 104%, rgba(255, 178, 122, 0.16), transparent 32rem),
+    radial-gradient(circle at 50% 50%, rgba(22, 24, 28, 0) 40%, #16181c 100%),
     var(--bg);
 }
 
@@ -58,7 +58,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 3px solid rgba(125, 233, 255, 0.6);
+  outline: 3px solid rgba(255, 122, 69, 0.6);
   outline-offset: 2px;
 }
 
@@ -109,9 +109,9 @@ ul {
   background-image:
     radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55), transparent),
     radial-gradient(1px 1px at 32% 68%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 64% 22%, rgba(125, 233, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 64% 22%, rgba(255, 122, 69, 0.6), transparent),
     radial-gradient(1px 1px at 82% 56%, rgba(255, 255, 255, 0.4), transparent),
-    radial-gradient(1.5px 1.5px at 92% 12%, rgba(155, 140, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 92% 12%, rgba(255, 178, 122, 0.55), transparent),
     radial-gradient(1px 1px at 48% 88%, rgba(255, 255, 255, 0.3), transparent);
 }
 
@@ -150,7 +150,7 @@ ul {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #05060f;
+  color: #16181c;
   background: #ffffff;
   border-radius: 14px;
   box-shadow: 0 10px 24px -14px rgba(255, 255, 255, 0.7);
@@ -187,7 +187,7 @@ ul {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--muted);
-  background: rgba(11, 16, 36, 0.72);
+  background: rgba(30, 33, 39, 0.72);
   border: 1px solid var(--line);
   border-radius: 999px;
 }
@@ -197,7 +197,7 @@ ul {
   height: 7px;
   background: var(--mint);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(111, 227, 182, 0.16);
+  box-shadow: 0 0 0 4px rgba(143, 214, 171, 0.16);
 }
 
 .views {
@@ -233,11 +233,11 @@ ul {
 
 .views__item:hover {
   color: var(--ink);
-  border-color: rgba(160, 175, 255, 0.32);
+  border-color: rgba(237, 239, 243, 0.32);
 }
 
 .views__item.is-active {
-  color: #05060f;
+  color: #16181c;
   background: #ffffff;
   border-color: #ffffff;
   box-shadow: 0 10px 24px -16px rgba(255, 255, 255, 0.7);
@@ -256,8 +256,8 @@ ul {
 }
 
 .views__item.is-active .views__badge {
-  color: #05060f;
-  background: rgba(5, 6, 15, 0.12);
+  color: #16181c;
+  background: rgba(22, 24, 28, 0.12);
 }
 
 .main {
@@ -307,7 +307,7 @@ ul {
 }
 
 .btn--primary {
-  color: #05060f;
+  color: #16181c;
   background: #ffffff;
   border-color: #ffffff;
   box-shadow: 0 10px 26px -14px rgba(255, 255, 255, 0.55);
@@ -358,7 +358,7 @@ ul {
 
 .icon-btn:hover:not(:disabled)[aria-label^='Удалить'] {
   color: var(--pink);
-  background: rgba(255, 138, 172, 0.12);
+  background: rgba(255, 171, 138, 0.12);
 }
 
 .icon-btn:disabled {
@@ -383,8 +383,8 @@ ul {
   gap: 24px;
   flex-wrap: wrap;
   background:
-    radial-gradient(circle at 100% 0%, rgba(125, 233, 255, 0.14), transparent 22rem),
-    radial-gradient(circle at 0% 100%, rgba(155, 140, 255, 0.12), transparent 20rem),
+    radial-gradient(circle at 100% 0%, rgba(255, 122, 69, 0.14), transparent 22rem),
+    radial-gradient(circle at 0% 100%, rgba(255, 178, 122, 0.12), transparent 20rem),
     var(--surface);
 }
 
@@ -421,8 +421,8 @@ ul {
   flex-wrap: wrap;
   padding: 14px 18px;
   background:
-    linear-gradient(110deg, rgba(125, 233, 255, 0.12) 0%, rgba(155, 140, 255, 0.08) 55%, var(--surface) 100%);
-  border: 1px solid rgba(125, 233, 255, 0.24);
+    linear-gradient(110deg, rgba(255, 122, 69, 0.12) 0%, rgba(255, 178, 122, 0.08) 55%, var(--surface) 100%);
+  border: 1px solid rgba(255, 122, 69, 0.24);
   border-radius: var(--radius-lg);
 }
 
@@ -434,7 +434,7 @@ ul {
   width: 38px;
   height: 38px;
   color: var(--cyan);
-  background: rgba(125, 233, 255, 0.12);
+  background: rgba(255, 122, 69, 0.12);
   border-radius: 12px;
 }
 
@@ -644,7 +644,7 @@ ul {
 
 .pipeline__track {
   height: 10px;
-  background: #171d40;
+  background: #2a2e35;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -705,7 +705,7 @@ ul {
 .pipeline__fill.stage--proposal,
 .pipeline__fill.stage--won,
 .pipeline__fill.stage--lost {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--stage-color) 55%, #0b1024), var(--stage-color));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--stage-color) 55%, #1e2127), var(--stage-color));
 }
 
 .badge {
@@ -843,7 +843,7 @@ ul {
 }
 
 .search input::placeholder {
-  color: #6f7898;
+  color: #6b7280;
 }
 
 .contact-grid {
@@ -866,7 +866,7 @@ ul {
 }
 
 .contact-card:hover {
-  border-color: rgba(125, 233, 255, 0.32);
+  border-color: rgba(255, 122, 69, 0.32);
   transform: translateY(-1px);
 }
 
@@ -885,8 +885,8 @@ ul {
   font-size: 0.76rem;
   font-weight: 800;
   color: var(--cyan);
-  background: rgba(125, 233, 255, 0.12);
-  border: 1px solid rgba(125, 233, 255, 0.22);
+  background: rgba(255, 122, 69, 0.12);
+  border: 1px solid rgba(255, 122, 69, 0.22);
   border-radius: 13px;
 }
 
@@ -1006,7 +1006,7 @@ ul {
   font-size: 0.74rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  background: rgba(5, 6, 15, 0.34);
+  background: rgba(22, 24, 28, 0.34);
   border-radius: 10px;
 }
 
@@ -1076,7 +1076,7 @@ ul {
   font-size: 0.7rem;
   line-height: 1.45;
   color: var(--muted);
-  background: rgba(5, 6, 15, 0.36);
+  background: rgba(22, 24, 28, 0.36);
   border-radius: 9px;
 }
 
@@ -1139,14 +1139,14 @@ ul {
 }
 
 .segmented button.is-active {
-  color: #05060f;
+  color: #16181c;
   background: #ffffff;
   box-shadow: 0 6px 14px -8px rgba(255, 255, 255, 0.55);
 }
 
 .form {
   background:
-    radial-gradient(circle at 100% 0%, rgba(125, 233, 255, 0.1), transparent 20rem),
+    radial-gradient(circle at 100% 0%, rgba(255, 122, 69, 0.1), transparent 20rem),
     var(--surface);
 }
 
@@ -1182,12 +1182,12 @@ ul {
 }
 
 .form__grid input::placeholder {
-  color: #6f7898;
+  color: #6b7280;
 }
 
 .form__grid input:focus,
 .form__grid select:focus {
-  border-color: rgba(125, 233, 255, 0.5);
+  border-color: rgba(255, 122, 69, 0.5);
 }
 
 .form__error {
@@ -1195,9 +1195,9 @@ ul {
   padding: 10px 13px;
   font-size: 0.78rem;
   font-weight: 650;
-  color: #ffd0dc;
-  background: rgba(255, 138, 172, 0.12);
-  border: 1px solid rgba(255, 138, 172, 0.28);
+  color: #ffe0d2;
+  background: rgba(255, 171, 138, 0.12);
+  border: 1px solid rgba(255, 171, 138, 0.28);
   border-radius: 12px;
 }
 
