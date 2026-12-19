@@ -4,7 +4,7 @@ test.describe('CRM', () => {
   test('стартует с нуля, загружает демо и переживает перезагрузку', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveTitle(/CRM/)
-    await expect(page.getByRole('heading', { name: 'Данных пока нет · 0 контактов, 0 сделок' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Данных пока нет: 0 контактов, 0 сделок' })).toBeVisible()
     await expect(page.getByText('Демо-режим')).toBeHidden()
 
     await page.getByRole('button', { name: 'Загрузить демо' }).first().click()
@@ -92,7 +92,7 @@ test.describe('CRM', () => {
     await page.getByRole('button', { name: 'Да, очистить' }).click()
 
     await expect(page.getByText('Демо-режим')).toBeHidden()
-    await expect(page.getByRole('heading', { name: 'Данных пока нет · 0 контактов, 0 сделок' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Данных пока нет: 0 контактов, 0 сделок' })).toBeVisible()
     const state = await page.evaluate(() => JSON.parse(localStorage.getItem('crm.state.v1') ?? '{}'))
     expect(state).toMatchObject({ isDemo: false, contacts: [], deals: [], tasks: [] })
   })
@@ -100,7 +100,7 @@ test.describe('CRM', () => {
   test('не ломается от повреждённых данных в localStorage', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('crm.state.v1', '{broken'))
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: 'Данных пока нет · 0 контактов, 0 сделок' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Данных пока нет: 0 контактов, 0 сделок' })).toBeVisible()
   })
 
   test('мобильная раскладка без горизонтального скролла страницы', async ({ page }) => {

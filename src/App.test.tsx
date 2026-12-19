@@ -18,7 +18,7 @@ describe('CRM App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: 'Данных пока нет · 0 контактов, 0 сделок' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Данных пока нет: 0 контактов, 0 сделок' })).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: 'Загрузить демо' })[0])
     expect(screen.getByText('Демо-режим')).toBeInTheDocument()
@@ -101,7 +101,7 @@ describe('CRM App', () => {
     await user.click(screen.getByRole('button', { name: 'Да, очистить' }))
 
     expect(screen.queryByText('Демо-режим')).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Данных пока нет · 0 контактов, 0 сделок' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Данных пока нет: 0 контактов, 0 сделок' })).toBeInTheDocument()
     expect(stored()).toMatchObject({ isDemo: false, contacts: [], deals: [], tasks: [] })
   })
 })

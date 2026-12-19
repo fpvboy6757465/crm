@@ -144,8 +144,6 @@ export default function App() {
 
   return (
     <div className="app">
-      <div className="ambient" aria-hidden="true" />
-
       <header className="topbar">
         <a
           className="brand"
@@ -154,17 +152,16 @@ export default function App() {
             event.preventDefault()
             setView('overview')
           }}
-          aria-label="CRM — на главную"
+          aria-label="CRM, на главную"
         >
           <span className="brand__mark" aria-hidden="true">CRM</span>
           <span className="brand__text">
             <strong>CRM</strong>
-            <small>контакты · сделки · задачи</small>
+            <small>контакты, сделки, задачи</small>
           </span>
         </a>
         <div className="topbar__meta">
-          <span className="topbar__pulse" aria-hidden="true" />
-          офлайн-first · данные в браузере
+          офлайн-first, данные в браузере
         </div>
       </header>
 
@@ -200,7 +197,7 @@ export default function App() {
           <section className="panel panel--intro" aria-labelledby="intro-title">
             <div>
               <p className="eyebrow">чистый старт</p>
-              <h2 id="intro-title">Данных пока нет · 0 контактов, 0 сделок</h2>
+              <h2 id="intro-title">Данных пока нет: 0 контактов, 0 сделок</h2>
               <p>
                 Добавьте первый контакт или загрузите демо-набор: шесть клиентов, семь сделок
                 на разных этапах и задачи на неделю.
@@ -326,8 +323,8 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span>CRM · портфолио-проект</span>
-        <span>React + TypeScript · localStorage · без бэкенда</span>
+        <span>CRM, портфолио-проект</span>
+        <span>React + TypeScript, localStorage, без бэкенда</span>
       </footer>
     </div>
   )
@@ -354,7 +351,7 @@ function OverviewView({ state, metrics, stages, today, onOpenDeals, onOpenTasks,
       <section className="stats" aria-label="Ключевые показатели">
         <StatCard label="Контакты" value={String(metrics.contacts)} hint="клиентов в базе" />
         <StatCard label="Открытые сделки" value={String(metrics.openDeals)} hint={formatMoney(metrics.pipelineAmount)} accent="cyan" />
-        <StatCard label="Выиграно" value={formatMoney(metrics.wonAmount)} hint={`${metrics.wonCount} сделок · winrate ${metrics.winRate}%`} accent="mint" />
+        <StatCard label="Выиграно" value={formatMoney(metrics.wonAmount)} hint={`${metrics.wonCount} сделок, winrate ${metrics.winRate}%`} accent="mint" />
         <StatCard
           label="Задачи"
           value={String(metrics.openTasks)}
@@ -506,7 +503,7 @@ function ContactsView({ contacts, allCount, query, onQueryChange, deals, formOpe
         {contacts.length === 0 ? (
           <EmptyNote
             title={allCount === 0 ? 'Контактов пока нет' : 'Ничего не найдено'}
-            text={allCount === 0 ? 'Добавьте первого клиента — сделки и задачи можно будет привязать к нему.' : 'Попробуйте изменить поисковый запрос.'}
+            text={allCount === 0 ? 'Добавьте первого клиента, сделки и задачи можно будет привязать к нему.' : 'Попробуйте изменить поисковый запрос.'}
           />
         ) : (
           <div className="contact-grid">
@@ -519,7 +516,7 @@ function ContactsView({ contacts, allCount, query, onQueryChange, deals, formOpe
                     <span className="avatar" aria-hidden="true">{initials(contact.name)}</span>
                     <div className="contact-card__title">
                       <h3>{contact.name}</h3>
-                      <p>{[contact.role, contact.company].filter(Boolean).join(' · ') || 'Без компании'}</p>
+                      <p>{[contact.role, contact.company].filter(Boolean).join(', ') || 'Без компании'}</p>
                     </div>
                     <button
                       type="button"
@@ -537,7 +534,7 @@ function ContactsView({ contacts, allCount, query, onQueryChange, deals, formOpe
                     {!contact.email && !contact.phone && <span className="muted">Контакты не указаны</span>}
                   </div>
                   <div className="contact-card__foot">
-                    <span>{contactDeals.length} сделок · {formatMoney(total)}</span>
+                    <span>{contactDeals.length} сделок, {formatMoney(total)}</span>
                     <button type="button" className="btn btn--ghost btn--small" onClick={() => onAddDeal(contact.id)}>
                       <PlusIcon width={14} height={14} /> Сделка
                     </button>
@@ -720,7 +717,7 @@ function TasksView({ tasks, contacts, filter, onFilter, today, formOpen, onOpenF
           <span className="counter">{tasks.length} шт.</span>
         </div>
         {tasks.length === 0 ? (
-          <EmptyNote title="Задач нет" text="Добавьте задачу с датой — она появится в обзоре и напомнит о следующем шаге." />
+          <EmptyNote title="Задач нет" text="Добавьте задачу с датой: она появится в обзоре и напомнит о следующем шаге." />
         ) : (
           <ul className="rows rows--tasks">
             {tasks.map((task) => (
@@ -758,8 +755,8 @@ function TaskRow({ task, contact, today, onToggle, onDelete }: {
         <strong>{task.title}</strong>
         <span>
           до {formatDate(task.dueDate)}
-          {overdue ? ' · просрочено' : ''}
-          {contact ? ` · ${contact}` : ''}
+          {overdue ? ', просрочено' : ''}
+          {contact ? `, ${contact}` : ''}
         </span>
       </div>
       {onDelete && (
